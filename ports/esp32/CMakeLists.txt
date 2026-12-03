@@ -77,10 +77,8 @@ elseif(IDF_TARGET STREQUAL "esp32c6")
         ${CMAKE_CURRENT_LIST_DIR}/boards/sdkconfig.ble_sleep_c6)
 endif()
 
-# The diagnostic image currently exceeds the 1984 KiB factory slot only on
-# ESP32-C6. Keep the larger slot scoped to that target so other diagnostic
-# targets retain their existing board partition layout.
-if(MICROPY_ESP32_BLE5_DIAGNOSTICS AND IDF_TARGET STREQUAL "esp32c6")
+# The generic C6 BLE 5 image also exceeds the default factory slot on IDF 5.5.6.
+if(IDF_TARGET STREQUAL "esp32c6" AND (MICROPY_BOARD STREQUAL "ESP32_GENERIC_C6" OR MICROPY_ESP32_BLE5_DIAGNOSTICS))
     list(APPEND SDKCONFIG_DEFAULTS
         ${CMAKE_CURRENT_LIST_DIR}/boards/sdkconfig.ble5_diagnostics)
 endif()

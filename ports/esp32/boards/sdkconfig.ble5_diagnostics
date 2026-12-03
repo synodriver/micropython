@@ -1,4 +1,3 @@
-# Diagnostic BLE 5 builds need a 2 MiB application slot.  This fragment is
-# appended only when MICROPY_ESP32_BLE5_DIAGNOSTICS=ON.
+# Use the same 2 MiB factory slot for generic C6 and diagnostic C6 firmware.
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions-4MiBplus-ble5-diagnostics.csv"

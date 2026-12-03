@@ -1,4 +1,4 @@
-# Diagnostic BLE 5 layout for devices with 4 MiB or more of flash.
+# C6 BLE 5 layout for devices with 4 MiB or more of flash.
 # The larger factory slot leaves the remainder available for the automatic
 # MicroPython user VFS partition.
 # Name,   Type, SubType, Offset,  Size, Flags
